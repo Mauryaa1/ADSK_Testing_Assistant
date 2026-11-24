@@ -68,7 +68,7 @@
   {
     "code": "BESS",
     "name": "Forma Build Essentials",
-    "languages": ["DEU", "JPN", "FRA", "ESP", "NLD", "FRC", "ENG", "CHS", "CHT", "DAN", "SWE", "ITA", "KOR", "NOR"],
+    "languages": ["DEU", "JPN", "FRA", "ESP", "NLD", "FRC", "ENG", "CHS", "CHT", "DAN", "SWE", "KOR", "ITA", "NOR"],
     "usesYearBranch": false
   },
   {
@@ -152,7 +152,7 @@
   {
     "code": "FDME",
     "name": "Forma Data management essential (ACC)",
-    "languages": ["DEU", "JPN", "FRA", "ESP", "NLD", "FRC", "ENG", "CHS", "CHT", "DAN", "SWE", "ITA", "KOR", "NOR"],
+    "languages": ["DEU", "JPN", "FRA", "ESP", "NLD", "FRC", "ENG", "CHS", "CHT", "DAN", "SWE", "KOR", "ITA", "NOR"],
     "usesYearBranch": false
   },
   {
