@@ -162,6 +162,12 @@
     "usesYearBranch": true
   },
   {
+    "code": "PWRM",
+    "name": "Powermill",
+    "languages": ["CHS", "DEU", "ENU", "ESP", "FRA", "ITA", "JPN", "PLK", "PTB", "RUS"],
+    "usesYearBranch": true
+  },
+  {
     "code": "VEHTRK",
     "name": "Autodesk Vehicle Tracking",
     "languages": ["DEU", "JPN", "CHS", "FRA", "ITA", "ESP", "ENG", "CHT", "KOR", "RUS", "CSY", "PLK", "PTB", "HUN"],
