@@ -164,7 +164,7 @@
   {
     "code": "PWRM",
     "name": "Powermill",
-    "languages": ["CHS", "DEU", "ENU", "ESP", "FRA", "ITA", "JPN", "PLK", "PTB", "RUS"],
+    "languages": ["CHS", "DEU", "ESP", "FRA", "ITA", "JPN", "PLK", "PTB", "RUS"],
     "usesYearBranch": true
   },
   {
