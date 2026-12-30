@@ -134,7 +134,8 @@ select{padding:4px 8px;border:1px solid var(--line);border-radius:6px;background
 .detect{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
 .detect h2{margin:0 0 6px;font-size:15.5px}
 .mapex{margin:0 0 8px;font-size:12.5px;overflow-wrap:anywhere}
-.maprow{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
+.lang-cell{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.maprow{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
 .detect .actions{margin-top:14px;display:flex;gap:12px;align-items:center}
 
 /* overview */
@@ -180,6 +181,32 @@ table.mxt{border-collapse:separate;border-spacing:0;font-size:12.5px}
 .mx-na{color:var(--muted)} .mx-none{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line2) 4px 5px)}
 .mx-key{display:inline-flex;align-items:center;justify-content:center;width:22px;height:18px;border-radius:3px;margin:0 4px 0 10px;font-weight:700;font-size:11px;border:1px solid var(--line2)}
 .mx-key.r-good{background:var(--good-bg);color:var(--good)} .mx-key.r-issue{background:var(--issue-bg);color:var(--issue)} .mx-key.r-sq{background:var(--sq-bg);color:var(--sq)}
+
+
+/* sheet view */
+.svwrap{max-height:calc(100vh - 220px);overflow:auto}
+table.svt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:100%}
+.svt th,.svt td{border-bottom:1px solid var(--line2);border-right:1px solid var(--line2);vertical-align:top;text-align:left}
+.svt thead th{position:sticky;top:0;background:var(--surface2);z-index:2;padding:6px 8px;font-weight:650;white-space:nowrap}
+.svt thead .mxl span{display:block}
+.svt thead small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.svt .svn{position:sticky;left:0;background:var(--surface);z-index:1;padding:5px 10px;font-weight:500;width:260px;min-width:220px;max-width:300px}
+.svt thead .svn{z-index:3;background:var(--surface2)}
+.svt .svn div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svt .svn small{display:block;color:var(--muted);font-weight:400;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.svt .svt-t{padding:5px 8px;color:var(--muted);white-space:nowrap}
+.svt td.sv{min-width:150px;max-width:240px;padding:5px 8px;cursor:pointer}
+.svt td.sv:hover{outline:2px solid var(--focus);outline-offset:-2px}
+.svc{display:flex;gap:6px;align-items:flex-start}
+.svc .tdot{margin-top:4px}
+.svc span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere}
+.sv.r-good{background:var(--good-bg);color:var(--good)} .sv.r-issue{background:var(--issue-bg);color:var(--issue)} .sv.r-sq{background:var(--sq-bg);color:var(--sq)}
+.dash.wide{max-width:none}
+.sv.sv-off{background:var(--surface2)}
+.svt thead .mxl.off{color:var(--muted)}
+.sv.sv-draft{color:var(--issue)} .sv i,.sv-na{color:var(--muted);font-style:italic}
+.sv-na{padding:5px 8px;font-size:11.5px} .sv-none{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--line2) 4px 5px)}
+.mx-key{display:inline-block;width:14px;height:12px;border-radius:3px;vertical-align:middle;margin:0 3px 0 8px;border:1px solid var(--line2)}
 
 /* review layout */
 .review{display:flex;flex-direction:column;flex:1;min-height:0}
@@ -288,6 +315,7 @@ table.mxt{border-collapse:separate;border-spacing:0;font-size:12.5px}
 #sqKey{width:100%;margin-top:10px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface2);font-family:var(--mono);font-size:13px}
 #cmt{width:100%;margin-top:10px;min-height:64px;resize:vertical;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--surface2);font:13.5px/1.45 var(--sans)}
 #cmt:focus,#sqKey:focus{outline:2px solid var(--focus);outline-offset:0;background:var(--surface)}
+.draft{color:var(--issue)}
 .pcell{margin-top:6px;color:var(--muted);overflow-wrap:anywhere}
 .pcell .mono{color:var(--text)}
 .conf{background:var(--look-bg);border-radius:7px;padding:8px 10px;margin-top:10px;font-size:12.5px}
@@ -299,11 +327,14 @@ table.mxt{border-collapse:separate;border-spacing:0;font-size:12.5px}
 .lchip.r-good{background:var(--good-bg);color:var(--good);border-color:transparent}
 .lchip.r-issue{background:var(--issue-bg);color:var(--issue);border-color:transparent}
 .lchip.r-sq{background:var(--sq-bg);color:var(--sq);border-color:transparent}
+.lchip.unseen{border-style:dashed;color:var(--muted)}
 .lchip.on{box-shadow:0 0 0 2px var(--text)}
 .copyrow{margin-top:8px;padding:8px 10px;background:var(--surface2);border-radius:7px;display:flex;flex-wrap:wrap;gap:4px 12px}
 .copyrow label{display:flex;gap:5px;align-items:center;font-size:12.5px}
 .copyrow label.has{color:var(--muted)}
 .copyrow .row-btns{width:100%}
+.needsheet{display:flex;flex-direction:column;gap:4px;color:var(--text)}
+.needsheet span{color:var(--muted);font-size:12.5px}
 .fixgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;font-size:12px}
 .fixgrid .mono{overflow-wrap:anywhere}
 .fixgrid .bad{color:var(--fix)}
@@ -381,7 +412,7 @@ table.mxt{border-collapse:separate;border-spacing:0;font-size:12.5px}
       <div class="chosen" id="locChosen"><span class="muted">Nothing chosen</span></div>
     </section>
     <section class="inp sheet">
-      <div class="inp-head"><span class="num">3</span><h2>Test sheet <span class="muted rec">recommended</span></h2></div>
+      <div class="inp-head"><span class="num">3</span><h2>Test sheet <span class="muted rec">needed for results</span></h2></div>
       <p class="hint">Your Excel art list. It decides which images and languages are expected, and results are written into it as you test.</p>
       <div class="btns">
         <button class="btn primary" id="btnSheet" type="button">Connect sheet</button>
@@ -425,8 +456,9 @@ table.mxt{border-collapse:separate;border-spacing:0;font-size:12.5px}
     <div class="progress" id="progWrap"><div class="bar"><i id="progBar"></i></div><div class="txt" id="progTxt"></div></div>
   </div>
   <div class="dash-tools">
-    <div class="seg" id="dashSeg"><button data-v="lang" type="button">By language</button><button data-v="matrix" type="button">Matrix</button></div>
+    <div class="seg" id="dashSeg"><button data-v="lang" type="button">By language</button><button data-v="matrix" type="button">Sheet view</button></div>
     <label class="lbl-sel">Tester <select id="dashTester"></select></label>
+    <label class="lbl-sel always">Show <select id="mxFilter"></select></label>
     <span class="spacer"></span>
     <button class="btn sm hidden" id="btnProblems" type="button"></button>
     <button class="btn primary" id="btnReview" type="button">Start testing</button>
@@ -470,7 +502,7 @@ table.mxt{border-collapse:separate;border-spacing:0;font-size:12.5px}
             <div><span>Previous / next image</span><span><kbd>←</kbd><kbd>→</kbd> <kbd>A</kbd><kbd>D</kbd></span></div>
             <div><span>Previous / next language</span><span><kbd>↑</kbd><kbd>↓</kbd> <kbd>W</kbd><kbd>S</kbd></span></div>
             <div class="sep"></div>
-            <div><span>Good, then next</span><span><kbd>Space</kbd></span></div>
+            <div><span>Good, then next (keeps an existing result)</span><span><kbd>Space</kbd></span></div>
             <div><span>Issue · issue type</span><span><kbd>R</kbd> · <kbd>1</kbd>–<kbd>9</kbd></span></div>
             <div><span>SQ</span><span><kbd>Q</kbd></span></div>
             <div><span>Clear result</span><span><kbd>X</kbd></span></div>
@@ -533,7 +565,7 @@ table.mxt{border-collapse:separate;border-spacing:0;font-size:12.5px}
    base · zip · scan · analyse · checks · sheet · results · setup ·
    dashboard · review · viewer · panel · new sheet · keys
    ===================================================================== */
-const BUILD = "v4.1 · 30 Dec 2026";
+const BUILD = "v4.3 · 30 Dec 2026";
 
 /* ---------------- constants ---------------- */
 const IMG_EXT = new Set(["png","jpg","jpeg","gif","bmp","webp","svg"]);
@@ -705,19 +737,34 @@ async function ingest(files, problems) {
 
 /* ---------------- what each side contains ---------------- */
 /* Language folders can be named CHS, chs, zh-CN, zh_Hans, bg, de-DE …: all map to one code. */
-const LANG_ALIAS = {ar:"ARA", bg:"BGR", cs:"CSY", da:"DAN", de:"DEU", el:"ELL", "en-gb":"ENG", es:"ESP", "es-es":"ESP", "es-mx":"ESN", "es-419":"ESN",
-  et:"ETI", fi:"FIN", fr:"FRA", "fr-fr":"FRA", "fr-ca":"FRC", he:"HEB", hr:"HRV", hu:"HUN", id:"IND", it:"ITA", ja:"JPN", "ja-jp":"JPN", ko:"KOR", "ko-kr":"KOR",
-  lt:"LTH", lv:"LVI", ms:"MSL", nb:"NOR", no:"NOR", nl:"NLD", pl:"PLK", "pt-br":"PTB", pt:"PTG", "pt-pt":"PTG", ro:"ROM", ru:"RUS", sk:"SKY", sl:"SLV",
-  sr:"SRL", sv:"SWE", "sv-se":"SWE", th:"THA", tr:"TUR", uk:"UKR", vi:"VIT", zh:"CHS", "zh-cn":"CHS", "zh-hans":"CHS", "zh-sg":"CHS",
-  "zh-tw":"CHT", "zh-hant":"CHT", "zh-hk":"CHT", "de-de":"DEU", "it-it":"ITA", "pl-pl":"PLK", "ru-ru":"RUS", "cs-cz":"CSY", "hu-hu":"HUN", "nl-nl":"NLD", "tr-tr":"TUR"};
+const LANG_ALIAS = {ar:"ARA", bg:"BGR", cs:"CSY", cz:"CSY", da:"DAN", dk:"DAN", de:"DEU", el:"ELL", gr:"ELL", "en-gb":"ENG", es:"ESP", "es-es":"ESP",
+  "es-mx":"ESN", "es-419":"ESN", esmx:"ESN", et:"ETI", fi:"FIN", fr:"FRA", "fr-fr":"FRA", "fr-ca":"FRC", frca:"FRC", he:"HEB", hr:"HRV", hu:"HUN", id:"IND",
+  it:"ITA", ja:"JPN", jp:"JPN", "ja-jp":"JPN", ko:"KOR", kr:"KOR", "ko-kr":"KOR", lt:"LTH", lv:"LVI", ms:"MSL", nb:"NOR", nn:"NOR", no:"NOR", nl:"NLD",
+  pl:"PLK", "pt-br":"PTB", ptbr:"PTB", br:"PTB", pt:"PTG", "pt-pt":"PTG", ptpt:"PTG", ro:"ROM", ru:"RUS", sk:"SKY", sl:"SLV", sr:"SRL", sv:"SWE", se:"SWE",
+  "sv-se":"SWE", th:"THA", tr:"TUR", uk:"UKR", ua:"UKR", vi:"VIT", zh:"CHS", cn:"CHS", "zh-cn":"CHS", zhcn:"CHS", "zh-hans":"CHS", zhhans:"CHS", "zh-sg":"CHS",
+  "zh-chs":"CHS", zhchs:"CHS", "zh-tw":"CHT", zhtw:"CHT", tw:"CHT", "zh-hant":"CHT", zhhant:"CHT", "zh-hk":"CHT", "zh-cht":"CHT", zhcht:"CHT",
+  // language names, in English and in the language itself
+  arabic:"ARA", bulgarian:"BGR", czech:"CSY", danish:"DAN", german:"DEU", deutsch:"DEU", greek:"ELL", spanish:"ESP", espanol:"ESP", estonian:"ETI",
+  finnish:"FIN", french:"FRA", francais:"FRA", hebrew:"HEB", croatian:"HRV", hungarian:"HUN", indonesian:"IND", italian:"ITA", italiano:"ITA",
+  japanese:"JPN", korean:"KOR", lithuanian:"LTH", latvian:"LVI", malay:"MSL", norwegian:"NOR", dutch:"NLD", nederlands:"NLD", polish:"PLK", polski:"PLK",
+  brazilian:"PTB", portuguesebrazil:"PTB", brazilianportuguese:"PTB", portuguese:"PTG", romanian:"ROM", russian:"RUS", slovak:"SKY", slovenian:"SLV",
+  serbian:"SRL", swedish:"SWE", svenska:"SWE", thai:"THA", turkish:"TUR", ukrainian:"UKR", vietnamese:"VIT",
+  chinese:"CHS", simplifiedchinese:"CHS", chinesesimplified:"CHS", traditionalchinese:"CHT", chinesetraditional:"CHT"};
+const SOURCE_NAMES = new Set(["en", "enu", "en-us", "enus", "english", "source", "src"]);
+/* One code for every way a language folder can be named: CHS, chs, zh-CN, zh_Hans, bg, jp, ptbr, German … */
 function langCode(seg, loose) {              // loose: also look for a code inside a longer name, e.g. "Loc_CHS_Oct.zip"
-  const s = String(seg || "").replace(/\.zip$/i, "").trim(), up = s.toUpperCase(), low = s.toLowerCase().replace(/_/g, "-");
+  const s = String(seg || "").replace(/\.zip$/i, "").trim(), up = s.toUpperCase(), low = s.toLowerCase().replace(/[_\s]+/g, "-");
+  const compact = low.replace(/[^a-z]/g, "");
+  if (SOURCE_NAMES.has(low) || SOURCE_NAMES.has(compact)) return null;
   if (KNOWN_LANGS.has(up)) return up;
   if (LANG_ALIAS[low]) return LANG_ALIAS[low];
+  if (compact.length >= 4 && LANG_ALIAS[compact]) return LANG_ALIAS[compact];
   if (/^[a-z]{2}-[a-z]{2,4}$/.test(low) && LANG_ALIAS[low.slice(0, 2)]) return LANG_ALIAS[low.slice(0, 2)];
   if (loose) for (const t of up.split(/[^A-Z0-9]+/)) if (t.length === 3 && KNOWN_LANGS.has(t)) return t;
   return null;
 }
+/* A folder that sits next to recognised language folders and looks like a code ("xx", "xx-YY") is a language too. */
+const looksLikeCode = s => /^[a-z]{2,3}([-_]?[a-z]{2,4})?$/i.test(s) && !SOURCE_NAMES.has(s.toLowerCase().replace(/_/g, "-"));
 function readEnu(entries) {
   const imgs = [], roots = new Set();
   for (const e of entries) {
@@ -744,11 +791,13 @@ function readLocale(entries) {
     for (const e of list) for (let i = 0; i < e.segs.length - 1; i++) if (langCode(e.segs[i])) score.set(i, (score.get(i) || 0) + 1);
     let depth = -1, best = 0;
     for (const [d, n] of score) if (n > best || (n === best && d < depth)) { depth = d; best = n; }
+    const known = depth >= 0 ? new Set(list.filter(e => e.segs.length - 1 > depth && langCode(e.segs[depth])).map(e => e.segs[depth].toLowerCase())) : new Set();
+    const sibling = e => depth >= 0 && known.size >= 2 && e.segs.length - 1 > depth && looksLikeCode(e.segs[depth]);
     for (const e of list) {
-      let i = depth >= 0 && e.segs.length - 1 > depth && langCode(e.segs[depth]) ? depth : -1;
+      let i = depth >= 0 && e.segs.length - 1 > depth && (langCode(e.segs[depth]) || sibling(e)) ? depth : -1;
       if (i < 0) for (let j = 0; j < e.segs.length - 1; j++) if (langCode(e.segs[j], true) && (j === 0 || KNOWN_LANGS.has(langCode(e.segs[j], true)))) { i = j; break; }
       if (i < 0) { if (!JUNK.has(e.name.toLowerCase())) unknown.push(e); continue; }
-      const code = langCode(e.segs[i], true);
+      const code = langCode(e.segs[i], true) || e.segs[i].toUpperCase().replace(/_/g, "-");
       e.lang = code; e.langFolder = e.segs[i]; e.rest = e.segs.slice(i + 1); e.langPath = e.segs.slice(0, i + 1).join("/");
       if (!byLang.has(code)) byLang.set(code, []);
       byLang.get(code).push(e);
@@ -1075,6 +1124,8 @@ function buildAll() {
     else { expected = new Set(); for (const P of paired.values()) if (P) for (const rel of P.pairs.keys()) expected.add(rel.toLowerCase()); }
   }
   const orphanRows = M ? M.rows.filter(r => !r.rel) : [];
+  let anyPre = "";                                        // product folder (e.g. "clc") used by the delivery, for paths written in the sheet
+  for (const P of paired.values()) if (P && P.pairs.size && P.skip) { anyPre = P.pairs.values().next().value.loc.rest.slice(0, P.skip.kl).join("/"); break; }
   S.langs = [...codes].sort().map(code => {
     const P = paired.get(code), items = [], seen = new Set();
     const catFor = (relLower, rel) => { const row = rowByRel.get(relLower); return (row && row.cat) || catFromPath(rel); };
@@ -1096,7 +1147,7 @@ function buildAll() {
       const nm = normPath(row.path).split("/").pop();
       const loc = P ? P.extras.find(x => x.name.toLowerCase() === nm) : null;
       let rp = row.path.replace(/\\/g, "/").replace(/^\/+/, "");
-      const pre = P && P.pairs.size && P.skip ? P.pairs.values().next().value.loc.rest.slice(0, P.skip.kl).join("/") : "";
+      const pre = P && P.pairs.size && P.skip ? P.pairs.values().next().value.loc.rest.slice(0, P.skip.kl).join("/") : anyPre;
       if (pre && rp.toLowerCase().startsWith(pre.toLowerCase() + "/")) rp = rp.slice(pre.length + 1);
       const it = mkItem(code, loc ? "noenu" : "missing", loc ? loc.relLoc : rp, null, loc);
       it.cat = row.cat; it.sheetKey = row.key; it.noEnu = true; it.noFolder = !P;
@@ -1186,8 +1237,9 @@ function evaluate(it) {
         it.dw = (b.w - a.w) / a.w; it.dh = (b.h - a.h) / a.h;
         const over = Math.abs(it.dw) > CFG.tol / 100 + 1e-9 || Math.abs(it.dh) > CFG.tol / 100 + 1e-9;
         it.sizeOver = over;
-        if (over) look(`Size over ±${CFG.tol}%: width ${pctTxt(it.dw)}, height ${pctTxt(it.dh)}`);
-        else if (it.dw || it.dh) info(`Size within ±${CFG.tol}%: width ${pctTxt(it.dw)}, height ${pctTxt(it.dh)}`);
+        const sizes = `(ENU ${fmtNum(a.w)} × ${fmtNum(a.h)}, ${L} ${fmtNum(b.w)} × ${fmtNum(b.h)})`;
+        if (over) look(`Resolution over ±${CFG.tol}%: width ${pctTxt(it.dw)}, height ${pctTxt(it.dh)} ${sizes}`);
+        else if (it.dw || it.dh) info(`Resolution within ±${CFG.tol}%: width ${pctTxt(it.dw)}, height ${pctTxt(it.dh)} ${sizes}`);
       }
       if (!same && !glob && a.gray && b.gray && !b.unreadable) {
         let sum = 0, changed = 0;
@@ -1309,8 +1361,8 @@ function buildModel(ctx) {
       if (r > 25) break;
       const langCols = new Map();
       for (const [c, txt] of cells) {
-        const h = txt.trim().toUpperCase();
-        if ((folderLangs.has(h) || KNOWN_LANGS.has(h)) && !langCols.has(h)) langCols.set(h, c);
+        const h = folderLangs.has(txt.trim().toUpperCase()) ? txt.trim().toUpperCase() : langCode(txt.trim());   // "de", "zh-CN", "German" → DEU, CHS
+        if (h && !langCols.has(h)) langCols.set(h, c);
       }
       if (langCols.size && (!best || langCols.size > best.langCols.size)) best = {sheet: sh, grid: g, header: r, langCols};
     }
@@ -1540,6 +1592,15 @@ function persistLocal() { clearTimeout(localTimer); localTimer = setTimeout(() =
 const rowOf = it => it && it.sheetKey && sheetOk() ? SH.model.byKey.get(it.sheetKey) : null;
 const inSheet = it => { const r = rowOf(it); return !!(r && SH.model.langCols.has(it.lang)); };
 const testable = it => !!it && it.kind !== "na" && it.kind !== "junk";
+/* Results are written only into a connected sheet, so a day of testing can never end up nowhere. */
+const canWrite = it => testable(it) && inSheet(it);
+function whyNoWrite(it) {
+  if (!SH.handle) return "nosheet";
+  if (!sheetOk()) return "badsheet";
+  if (!rowOf(it)) return "norow";
+  if (!SH.model.langCols.has(it.lang)) return "nocol";
+  return "";
+}
 function cellOf(it) {
   if (!it) return "";
   const row = rowOf(it);
@@ -1547,10 +1608,17 @@ function cellOf(it) {
   return LOCAL.get(localKey(it)) || "";
 }
 const resultOf = it => parseCell(cellOf(it));
+/* A missing image starts out as Issue “Missing image”: ready in the panel, written when the tester
+   presses Space (or edits it). Until then the sheet cell stays empty. */
+function draftOf(it) {
+  const r = resultOf(it);
+  if (r.res === "none" && it && it.kind === "missing" && canWrite(it)) return {res: "issue", type: "Missing image", comment: "", sq: "", draft: true};
+  return r;
+}
 function setCellRaw(it, text) {
-  const row = rowOf(it);
-  if (row && SH.model.langCols.has(it.lang)) setValue(row, it.lang, text);
-  else { if (normTxt(text)) LOCAL.set(localKey(it), text); else LOCAL.delete(localKey(it)); persistLocal(); }
+  if (!canWrite(it)) return false;
+  setValue(rowOf(it), it.lang, text);
+  return true;
 }
 const isPendingSave = it => { const row = rowOf(it); return !!(row && SH.pending.has(pKey(row.key, it.lang))); };
 
@@ -1559,6 +1627,7 @@ const UNDO = [];
 function applyCells(changes, label) {        // changes: [{it, text}]
   const batch = [];
   for (const {it, text} of changes) {
+    if (!canWrite(it)) continue;
     const before = cellOf(it);
     if (normTxt(before) === normTxt(text)) continue;
     batch.push({lang: it.lang, key: it.key, before, after: text});
@@ -1582,12 +1651,14 @@ function setResult(it, patch, label) {
 }
 
 /* ---- bulk, for the open image across languages ---- */
-function itemsOfImage(key) { return S.langs.map(L => L.items.find(i => i.key === key && testable(i))).filter(Boolean); }
+function itemsOfImage(key) { return S.langs.map(L => L.items.find(i => i.key === key && canWrite(i))).filter(Boolean); }
 function markRestGood(key) {
-  const todo = itemsOfImage(key).filter(i => i.kind !== "missing" && resultOf(i).res === "none");   // a missing image can never be Good
-  if (!todo.length) { toast("Every language of this image already has a result"); return; }
+  // only languages you have looked at; a missing image can never be Good
+  const open = itemsOfImage(key).filter(i => i.kind !== "missing" && resultOf(i).res === "none");
+  const todo = open.filter(i => VIEWED.has(i.lang + "|" + i.key)), unseen = open.length - todo.length;
+  if (!todo.length) { toast(unseen ? `Open the other languages first (↑ ↓): ${unseen} not looked at yet` : "Every language of this image already has a result"); return; }
   const n = applyCells(todo.map(it => ({it, text: "Good"})), `${todo.length} marked Good`);
-  toast(`${n} language${n === 1 ? "" : "s"} marked Good`, {label: "Undo", run: undo});
+  toast(`${n} marked Good${unseen ? `, ${unseen} not looked at yet left open` : ""}`, {label: "Undo", run: undo});
 }
 function copyToLangs(src, langs) {
   const text = cellOf(src); if (!normTxt(text)) { toast("Nothing to copy yet"); return; }
@@ -1647,8 +1718,11 @@ function updateDetect() {
   buildAll(); lastShape = sheetShape(); renderSheetChosen();
   const rows = S.langs.map(L => {
     const exp = L.items.filter(testable).length, miss = L.items.filter(i => i.kind === "missing").length, extra = L.items.filter(i => i.kind === "extra").length;
+    const folders = S.loc.byLang.has(L.code) ? [...new Set(S.loc.byLang.get(L.code).map(e => e.langFolder))] : [];
+    const fl = folders.length && !(folders.length === 1 && folders[0].toUpperCase() === L.code) ? `<span class="muted small">folder ${esc(folders.join(", "))}</span>` : "";
+    const unknownCode = !KNOWN_LANGS.has(L.code) ? `<span class="badge sev-err" title="Not a language code the tool knows; it was taken as a language because it sits next to the other language folders">check</span>` : "";
     return `<div class="maprow">
-      <span class="lang-tag">${esc(L.code)}</span>
+      <span class="lang-cell"><span class="lang-tag">${esc(L.code)}</span>${fl}${unknownCode}</span>
       <span>${L.noFolder ? `<span class="badge sev-err">Not delivered</span> <span class="muted">listed in the sheet, no ${esc(L.code)} folder found</span>`
         : `<span class="badge ${L.delivered ? "sev-ok" : "sev-err"}">${fmtNum(L.delivered)} matched</span>
            ${miss ? `<span class="muted">${fmtNum(miss)} missing</span>` : ""} ${extra ? `<span class="muted">· ${fmtNum(extra)} not in ENU</span>` : ""}`}</span>
@@ -1694,7 +1768,7 @@ function renderSheetChosen() {
   $("btnSheetRe").classList.toggle("hidden", !!SH.handle || !SH.savedHandle);
   if (SH.savedHandle && !SH.handle) $("btnSheetRe").textContent = "Reconnect " + SH.savedHandle.name;
   if (!fsSupported) { el.innerHTML = `<span class="warnline">Connecting a sheet needs Chrome or Edge.</span>`; return; }
-  if (!SH.handle) { el.innerHTML = `<span class="muted">Optional. Without a sheet, results are kept in this browser and can be put into a new sheet later.</span>`; return; }
+  if (!SH.handle) { el.innerHTML = `<span class="muted">Needed to record results. Without a sheet you can still look at the images and the automatic checks.</span>`; return; }
   const M = SH.model;
   if (!M || M.error) { el.innerHTML = `<strong>${esc(SH.name)}</strong> <span class="badge sev-err">${esc(M ? M.error : "Not read")}</span>`; return; }
   const orphan = S.enu ? M.rows.filter(r => !r.rel).length : 0;
@@ -1706,7 +1780,7 @@ function updateSaveState() {
   const el = $("saveState");
   const n = SH.pending.size, conf = [...SH.pending.values()].filter(p => p.conflict != null || p.lost).length;
   let cls = "", txt = "";
-  if (!SH.handle) { txt = LOCAL.size ? `Saved in this browser` : "No sheet"; cls = "ss-muted"; }
+  if (!SH.handle) { txt = "No sheet: results off"; cls = "ss-warn"; }
   else if (SH.state === "perm") { txt = `Allow saving (${n} waiting)`; cls = "ss-err"; }
   else if (SH.state === "blocked") { txt = `Can’t save: close the sheet in Excel (${n} waiting)`; cls = "ss-err"; }
   else if (SH.saving) { txt = "Saving…"; cls = "ss-busy"; }
@@ -1780,6 +1854,10 @@ function renderDash() {
   $("btnProblems").classList.toggle("hidden", !S.problems.length);
   $("btnProblems").textContent = `${S.problems.length} problem${S.problems.length === 1 ? "" : "s"}`;
   $("problems").innerHTML = S.problems.map(x => `<div><span class="mono">${esc(x.path)}</span> ${esc(x.msg)}</div>`).join("");
+  $("mxFilter").closest(".lbl-sel").classList.toggle("hidden", S.dashView !== "matrix");
+  if (!$("mxFilter").options.length) $("mxFilter").innerHTML = MX_FILTERS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+  $("mxFilter").value = S.mxFilter || "all";
+  $("vDash").classList.toggle("wide", S.dashView === "matrix");
   if (S.dashView === "matrix") renderMatrix(); else renderByLang();
 }
 function renderByLang() {
@@ -1798,24 +1876,44 @@ function renderByLang() {
     <tbody>${rows}</tbody>${S.langs.length > 1 ? `<tfoot><tr><td>Total</td><td class="tested">${fmtNum(T.done)} / ${fmtNum(T.total)}</td><td>${fmtNum(T.none)}</td><td>${fmtNum(T.good)}</td><td>${fmtNum(T.issue)}</td><td>${fmtNum(T.sq)}</td><td class="grp">${fmtNum(T.fix)}</td><td>${fmtNum(T.look)}</td><td>${fmtNum(T.missing)}</td></tr></tfoot>` : ""}</table>
     <p class="muted small legend">Click a number to open those images. Must fix and Look closely come from the automatic checks; Good, Issue and SQ are the testers’ results.</p>`;
 }
+/* Sheet view: the test sheet as a grid, one row per image, the results written inside the cells. */
+const MX_FILTERS = [["all", "All images"], ["todo", "Something to test"], ["issues", "Has Issue or SQ"], ["fix", "Must fix findings"]];
 function renderMatrix() {
-  const keys = new Map();
+  const rows = new Map();
   S.langs.forEach((L, li) => L.items.forEach(it => {
-    if (it.kind === "na" && !keys.has(it.key)) return;
-    if (!keys.has(it.key)) keys.set(it.key, {rel: it.rel, name: it.name, cells: new Array(S.langs.length).fill(null)});
-    keys.get(it.key).cells[li] = it;
+    if (it.kind === "junk") return;
+    if (!rows.has(it.key)) rows.set(it.key, {rel: it.rel, name: it.name, dir: it.dir, cat: "", cells: new Array(S.langs.length).fill(null)});
+    const r = rows.get(it.key); r.cells[li] = it; if (!r.cat && it.cat) r.cat = it.cat;
   }));
-  S.langs.forEach((L, li) => L.items.forEach(it => { if (keys.has(it.key)) keys.get(it.key).cells[li] = it; }));
-  const rows = [...keys.values()].filter(r => r.cells.some(i => i && scopeOK(i))).sort((a, b) => a.rel.localeCompare(b.rel, undefined, {numeric: true, sensitivity: "base"}));
-  const td = (it, li) => {
-    if (!it) return `<td class="mx-none"></td>`;
-    if (!testable(it)) return `<td class="mx-na" title="${esc(it.lang)}: ${it.kind === "junk" ? "system file" : "not expected"}">–</td>`;
-    const r = resultOf(it).res;
-    return `<td class="mx r-${r}" data-li="${li}" data-k="${esc(it.key)}" title="${esc(it.lang)}: ${esc(cellOf(it) || "Not tested")}">${r === "none" ? `<span class="tdot t-${it.tier}"></span>` : r === "good" ? "✓" : r === "sq" ? "SQ" : "!"}</td>`;
+  const f = S.mxFilter || "all";
+  const keep = r => {
+    const live = r.cells.filter(i => i && i.kind !== "na" && scopeOK(i));
+    if (!live.length) return false;
+    if (f === "todo") return live.some(i => canWrite(i) && resultOf(i).res === "none");
+    if (f === "issues") return live.some(i => ["issue", "sq"].includes(resultOf(i).res));
+    if (f === "fix") return live.some(i => i.tier === "fix");
+    return true;
   };
-  $("dashBody").innerHTML = `<div class="mxwrap"><table class="mxt"><thead><tr><th class="mxn">${fmtNum(rows.length)} images</th>${S.langs.map(L => `<th>${esc(L.code)}</th>`).join("")}</tr></thead>
-    <tbody>${rows.map(r => `<tr><th class="mxn" title="${esc(r.rel)}">${esc(r.name)}</th>${r.cells.map(td).join("")}</tr>`).join("")}</tbody></table></div>
-    <p class="muted small legend"><span class="mx-key r-good">✓</span> Good <span class="mx-key r-issue">!</span> Issue <span class="mx-key r-sq">SQ</span> SQ <span class="mx-key"><span class="tdot t-fix"></span></span> not tested, must fix <span class="mx-key"><span class="tdot t-look"></span></span> not tested, look closely <span class="mx-key">–</span> not expected. Click a cell to open it.</p>`;
+  const list = [...rows.values()].filter(keep).sort((a, b) => a.rel.localeCompare(b.rel, undefined, {numeric: true, sensitivity: "base"}));
+  const M = sheetOk() ? SH.model : null, tester = M && M.assignCol;
+  const head = S.langs.map((L, li) => {
+    let done = 0, tot = 0;
+    for (const r of list) { const i = r.cells[li]; if (i && canWrite(i)) { tot++; if (resultOf(i).res !== "none") done++; } }
+    const off = M && !M.langCols.has(L.code);
+    return `<th class="mxl ${off ? "off" : ""}"><span>${esc(L.code)}</span><small>${off ? "no column in sheet" : tot ? `${done}/${tot} tested` : "–"}</small></th>`;
+  }).join("");
+  const td = (it, li) => {
+    if (!it) return `<td class="sv-none"></td>`;
+    if (it.kind === "na") return `<td class="sv-na" title="Global image: not expected">Global, not expected</td>`;
+    const txt = cellOf(it), r = parseCell(txt).res, d = !txt && draftOf(it).draft;
+    const dot = it.tier === "fix" || it.tier === "look" ? `<span class="tdot t-${it.tier}" title="${esc((it.findings.find(x => x.tier === it.tier) || {}).text || "")}"></span>` : "";
+    const body = txt ? esc(txt) : d ? `<i>Missing image</i>` : "";
+    return `<td class="sv r-${r}${d ? " sv-draft" : ""}${canWrite(it) ? "" : " sv-off"}" data-li="${li}" data-k="${esc(it.key)}" title="${esc(it.lang)}: ${esc(txt || (d ? "Missing image (not saved yet)" : "Not tested"))}"><div class="svc">${dot}<span>${body}</span></div></td>`;
+  };
+  $("dashBody").innerHTML = `<div class="svwrap"><table class="svt"><thead><tr><th class="svn">Image <small>${fmtNum(list.length)}</small></th>${tester ? `<th class="svt-t">Tester</th>` : ""}${head}</tr></thead>
+    <tbody>${list.map(r => { const row = M ? (r.cells.find(i => i && i.sheetKey) || {}).sheetKey : null, mr = row ? M.byKey.get(row) : null;
+      return `<tr><th class="svn" title="${esc(r.rel)}"><div>${esc(r.name)}</div><small>${esc(r.dir)}${r.cat ? " · " + esc(r.cat) : ""}</small></th>${tester ? `<td class="svt-t">${esc(mr ? mr.assignees.join(", ") : "")}</td>` : ""}${r.cells.map(td).join("")}</tr>`; }).join("")}</tbody></table></div>
+    <p class="muted small legend">Each cell shows what is written in the sheet. <span class="mx-key r-good"></span> Good <span class="mx-key r-issue"></span> Issue <span class="mx-key r-sq"></span> SQ · empty = not tested · <span class="tdot t-fix"></span> / <span class="tdot t-look"></span> automatic finding. Click a cell to open the image.</p>`;
 }
 $("dashBody").addEventListener("click", e => {
   const c = e.target.closest("[data-k]");
@@ -1824,6 +1922,7 @@ $("dashBody").addEventListener("click", e => {
 });
 $("dashSeg").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { S.dashView = b.dataset.v; renderDash(); } });
 $("dashTester").addEventListener("change", e => setTester(e.target.value));
+$("mxFilter").addEventListener("change", e => { S.mxFilter = e.target.value; renderDash(); });
 $("testerSel").addEventListener("change", e => setTester(e.target.value));
 $("btnProblems").addEventListener("click", () => $("problems").classList.toggle("hidden"));
 $("btnReview").addEventListener("click", () => {
@@ -1918,6 +2017,7 @@ function openReview(li, filter, key) {
   renderReview(key || null);
 }
 function renderReview(key) {
+  $("langSel").innerHTML = S.langs.map((L, i) => `<option value="${i}">${esc(L.code)}${L.noFolder ? " (not delivered)" : ""}</option>`).join("");
   $("langSel").value = S.langIdx;
   renderChips(); renderTree(); renderList();
   let j = key ? S.visible.findIndex(x => x.key === key) : -1;
@@ -2038,12 +2138,12 @@ function select(i) {
 }
 function stepImage(d) {
   const j = S.sel + d;
-  if (j < 0 || j >= S.visible.length) { toast(d > 0 ? "Last image in this list" : "First image in this list"); return; }
+  if (j < 0 || j >= S.visible.length) { toast((d > 0 ? "Last image" : "First image") + (S.folder ? " in this folder" : " in this list")); return; }
   if (S.sticky && cur.it && S.sticky === cur.it.key) { const key = S.visible[j].key; S.sticky = null; renderList(); const k = S.visible.findIndex(x => x.key === key); select(k >= 0 ? k : Math.min(j, S.visible.length - 1)); return; }
   select(j);
 }
 function goTo(li, key) {
-  if (li !== S.langIdx) { S.langIdx = li; S.folder = ""; }
+  if (li !== S.langIdx) S.langIdx = li;          // folder, filter and search stay as they are
   S.sticky = key; renderReview(key);
 }
 function stepLanguage(d) {
@@ -2103,13 +2203,16 @@ function loadItem(it) {
   let pending = want.length;
   for (const [side, e] of want) {
     const im = new Image(); im.alt = side === "enu" ? "ENU image" : it.lang + " image"; im.className = "lyr"; im.draggable = false; im.dataset.side = side;
-    im.onload = im.onerror = () => { if (cur.token !== token) return; cur.nat[side] = {w: im.naturalWidth || 0, h: im.naturalHeight || 0}; if (--pending === 0) { if (S.mode === "diff") buildStage(); else applyView(); } };
+    im.onload = im.onerror = () => { if (cur.token !== token) return; cur.nat[side] = {w: im.naturalWidth || 0, h: im.naturalHeight || 0}; if (--pending === 0) { cur.readyAt = Date.now(); markViewed(it); if (S.mode === "diff") buildStage(); else applyView(); } };
     cur.imgs[side] = im;
     entryBlob(e).then(b => { if (cur.token !== token) return; const u = URL.createObjectURL(b); cur.urls.push(u); im.src = u; })
-      .catch(() => { if (cur.token === token && --pending === 0) applyView(); });
+      .catch(() => { if (cur.token === token && --pending === 0) { cur.readyAt = Date.now(); markViewed(it); applyView(); } });
   }
+  if (!want.length) { cur.readyAt = Date.now(); markViewed(it); }
   buildStage();
 }
+const VIEWED = new Set();                     // "LANG|image" shown on screen in this session
+function markViewed(it) { setTimeout(() => { if (cur.it === it) { VIEWED.add(it.lang + "|" + it.key); if (S.copyOpen == null) renderLangs(); } }, 600); }
 function syncToolbar() {
   const pair = cur.it ? cur.it.kind === "pair" : true;
   document.querySelectorAll("#modeSeg button").forEach(b => { b.disabled = !pair && b.dataset.mode !== "side"; b.classList.toggle("on", b.dataset.mode === S.mode); });
@@ -2375,10 +2478,10 @@ function renderPanel(force) {
   $("tpanel").classList.toggle("none", !it);
   if (!it) { $("pFind").innerHTML = `<div class="muted">Select an image.</div>`; return; }
   renderFindings(); renderFix();
-  const can = testable(it), r = resultOf(it);
+  const can = canWrite(it), r = draftOf(it);
   $("pResult").classList.toggle("hidden", !can);
   $("pNotTestable").classList.toggle("hidden", can);
-  $("pNotTestable").innerHTML = it.kind === "junk" ? "System files need no result: remove them from the delivery." : "Global image, not expected in this language: no result needed.";
+  $("pNotTestable").innerHTML = noWriteHtml(it);
   if (can) {
     $("pLang").textContent = it.lang;
     $("resBar").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.r === r.res));
@@ -2391,12 +2494,23 @@ function renderPanel(force) {
   }
   renderPanelLight();
 }
+function noWriteHtml(it) {
+  if (it.kind === "junk") return "System files need no result: remove them from the delivery.";
+  if (it.kind === "na") return "Global image, not expected in this language: no result needed.";
+  const why = whyNoWrite(it);
+  if (why === "nosheet") return `<div class="needsheet"><b>Connect a test sheet to record results.</b><span>Results are written straight into the sheet, so nothing you test is lost. You can still look at every image and its automatic findings.</span>
+    <div class="row-btns"><button class="btn sm primary" type="button" data-act="connect">Connect sheet</button><button class="btn sm" type="button" data-act="newsheet">Create new sheet</button></div></div>`;
+  if (why === "badsheet") return `<b>The connected sheet could not be read.</b> ${esc(SH.model ? SH.model.error : "")}`;
+  if (why === "nocol") return `<div class="needsheet"><b>The sheet has no ${esc(it.lang)} column.</b><span>Add the column to the sheet, or create a new sheet that includes ${esc(it.lang)}.</span><div class="row-btns"><button class="btn sm" type="button" data-act="newsheet">Create new sheet</button></div></div>`;
+  return `<div class="needsheet"><b>This image is not in the sheet.</b><span>To test it, create a new sheet with all ENU images; results already in the current sheet are copied.</span><div class="row-btns"><button class="btn sm" type="button" data-act="newsheet">Create new sheet</button></div></div>`;
+}
 function renderPanelLight() {
   const it = cur.it; if (!it) return;
-  if (testable(it)) {
-    const t = cellOf(it), where = inSheet(it) ? `sheet row ${rowOf(it).r}` : "this browser";
-    $("pCell").innerHTML = t ? `Saved in ${esc(where)}: <span class="mono">${esc(t)}</span>${isPendingSave(it) ? ` <span class="muted">(saving…)</span>` : ""}` : `<span class="muted">Not tested. Results are saved in ${esc(where)}.</span>`;
-    $("resBar").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.r === resultOf(it).res));
+  if (canWrite(it)) {
+    const t = cellOf(it);
+    $("pCell").innerHTML = t ? `In sheet row ${rowOf(it).r}: <span class="mono">${esc(t)}</span>${isPendingSave(it) ? ` <span class="muted">(saving…)</span>` : ""}` : `<span class="muted">Not tested yet · sheet row ${rowOf(it).r}</span>`;
+    $("resBar").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.r === draftOf(it).res));
+    if (!t && draftOf(it).draft) $("pCell").innerHTML = `<span class="draft">Ready: “Missing image”. Space saves it and moves on; edit it first if you like.</span>`;
   }
   renderConflict(); renderLangs(); renderInfo();
 }
@@ -2433,16 +2547,18 @@ function renderConflict() {
 }
 function renderLangs() {
   const it = cur.it, box = $("pLangs");
-  const list = S.langs.map((L, li) => ({L, li, i: L.items.find(x => x.key === it.key)})).filter(x => x.i && testable(x.i));
-  if (list.length < 2 || !testable(it)) { box.innerHTML = ""; box.classList.add("hidden"); return; }
+  const list = S.langs.map((L, li) => ({L, li, i: L.items.find(x => x.key === it.key)})).filter(x => x.i && canWrite(x.i));
+  if (list.length < 2 || !canWrite(it)) { box.innerHTML = ""; box.classList.add("hidden"); return; }
   box.classList.remove("hidden");
-  const rest = list.filter(x => x.i.kind !== "missing" && resultOf(x.i).res === "none").length;
+  const openOnes = list.filter(x => x.i.kind !== "missing" && resultOf(x.i).res === "none");
+  const rest = openOnes.filter(x => VIEWED.has(x.i.lang + "|" + x.i.key)).length, anyOpen = openOnes.length;
   const copyOpen = S.copyOpen && S.copyOpen.key === it.key;
   box.innerHTML = `<div class="p-lbl">This image in all languages</div>
     <div class="lstrip">${list.map(x => { const r = resultOf(x.i).res;
-      return `<button type="button" class="lchip r-${r} ${x.i === it ? "on" : ""}" data-li="${x.li}" title="${esc(x.L.code)}: ${esc(cellOf(x.i) || "Not tested")}"><span class="tdot t-${x.i.tier}"></span>${esc(x.L.code)}</button>`; }).join("")}</div>
+      const seen = VIEWED.has(x.i.lang + "|" + x.i.key);
+      return `<button type="button" class="lchip r-${r} ${x.i === it ? "on" : ""} ${seen || r !== "none" ? "" : "unseen"}" data-li="${x.li}" title="${esc(x.L.code)}: ${esc(cellOf(x.i) || (seen ? "Looked at, no result yet" : "Not looked at yet"))}"><span class="tdot t-${x.i.tier}"></span>${esc(x.L.code)}</button>`; }).join("")}</div>
     <div class="row-btns">
-      <button class="btn sm" type="button" data-act="restgood" ${rest ? "" : "disabled"} title="Every language of this image without a result becomes Good">Mark rest Good${rest ? ` (${rest})` : ""}</button>
+      <button class="btn sm" type="button" data-act="restgood" ${anyOpen ? "" : "disabled"} title="Languages of this image you have looked at and not yet marked become Good">Mark rest Good${rest ? ` (${rest})` : ""}</button>
       <button class="btn sm ${copyOpen ? "on" : ""}" type="button" data-act="copyopen" ${normTxt(cellOf(it)) ? "" : "disabled"} title="Copy this result and comment to other languages">Copy to languages…</button>
     </div>
     ${copyOpen ? `<div class="copyrow">${list.filter(x => x.i !== it).map(x => {
@@ -2469,22 +2585,29 @@ function renderInfo() {
 }
 
 /* ---- actions ---- */
-function doResult(res) {
-  const it = cur.it; if (!testable(it)) return;
+/* fromSpace: Space keeps a result that is already there, and never marks a missing image Good. */
+function doResult(res, fromSpace) {
+  const it = cur.it;
+  if (!canWrite(it)) { if (testable(it)) toast(whyNoWrite(it) === "nosheet" ? "Connect a test sheet to record results" : "This image or language is not in the sheet"); return; }
   endCmtSession();
   const r = resultOf(it);
+  if (res === "good" && fromSpace) {
+    if (r.res !== "none") { advance(); return; }                        // keep the comment / Issue / SQ, just move on
+    if (it.kind === "missing") { setResult(it, {res: "issue", type: "Missing image"}, "Missing image"); toast(`${it.lang}: saved as Missing image`, {label: "Undo", run: undo}); advance(); return; }
+  }
+  if (res === "good" && it.kind === "missing") { toast("Not delivered, so it can’t be Good. Use Issue → Missing image."); return; }
   if (res === "none") { setResult(it, {res: "none", type: "", comment: "", sq: ""}, "Clear"); renderPanel(true); return; }
   const patch = {res};
   if (res === "issue" && !r.type && it.autoType && r.res !== "issue") patch.type = it.autoType;
   if (res !== "sq") patch.sq = r.res === "sq" ? "" : r.sq;
   setResult(it, patch, RES_LABEL[res]);
-  if (res === "good") { advance(); return; }
+  if (res === "good") { if (fromSpace) toast(`${it.lang}: marked Good`, {label: "Undo", run: undo}); advance(); return; }
   renderPanel(true);
   if (res === "sq") $("sqKey").focus();
 }
 function toggleType(t) {
-  const it = cur.it; if (!testable(it)) return;
-  const r = resultOf(it);
+  const it = cur.it; if (!canWrite(it)) return;
+  const r = draftOf(it);
   setResult(it, {res: "issue", type: r.type === t ? "" : t}, t);
   renderPanel(true);
 }
@@ -2498,6 +2621,8 @@ $("tpanel").addEventListener("click", e => {
   if (a === "morefind") { S.allFind = !S.allFind; renderFindings(); }
   else if (a === "restgood") { markRestGood(it.key); }
   else if (a === "fix") { toggleFix(it); renderFix(); }
+  else if (a === "connect") { connectSheet(); }
+  else if (a === "newsheet") { openNewSheet(); }
   else if (a === "reject") { rejectPair(it); }
   else if (a === "copyopen") {
     if (S.copyOpen && S.copyOpen.key === it.key) S.copyOpen = null;
@@ -2521,9 +2646,9 @@ $("tpanel").addEventListener("change", e => {
 });
 $("tpanel").addEventListener("toggle", e => { if (e.target.tagName === "DETAILS") S.infoOpen = e.target.open; }, true);
 function onCmtInput(field) {
-  const it = cur.it; if (!testable(it)) return;
+  const it = cur.it; if (!canWrite(it)) return;
   if (!cmtSession || cmtSession.it !== it) cmtSession = {it, before: cellOf(it)};
-  const r = resultOf(it);                      // while typing, the boxes are the source of truth
+  const r = draftOf(it);                       // while typing, the boxes are the source of truth
   r.comment = $("cmt").value;
   if (field === "sq" || r.res === "sq") { r.res = "sq"; r.sq = $("sqKey").value.trim().toUpperCase().replace(/\s+/g, ""); }
   else if (r.res === "none" && normTxt(r.comment)) r.res = "issue";
@@ -2580,13 +2705,13 @@ function openNewSheet() {
   $("nsBody").innerHTML = `
     <label class="ns-f"><span>File name</span><input id="nsName" type="text" value="${esc(first.charAt(0).toUpperCase() + first.slice(1))}_Artlist_${d}.xlsx" spellcheck="false"></label>
     <fieldset class="ns-f"><legend>Which images</legend>
-      ${scopes.map((s, i) => `<label class="ns-r"><input type="radio" name="nsScope" value="${s.key}" ${i === (old ? 2 : 0) ? "checked" : ""}> ${esc(s.label)} <span class="muted">(${fmtNum(s.n)})</span></label>`).join("")}
+      ${scopes.map((s, i) => `<label class="ns-r"><input type="radio" name="nsScope" value="${s.key}" ${s.key === "all" ? "checked" : ""}> ${esc(s.label)} <span class="muted">(${fmtNum(s.n)})</span></label>`).join("")}
     </fieldset>
     <fieldset class="ns-f"><legend>Language columns</legend>
       <div class="ns-langs">${langs.map(c => `<label><input type="checkbox" class="nsLang" value="${esc(c)}" ${folderLangs.has(c) || old ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>
     </fieldset>
     ${old ? `<label class="ns-r ns-f"><input type="checkbox" id="nsCopy" checked> Copy testers, categories, URLs and notes from <b>${esc(SH.name)}</b></label>` : ""}
-    <p class="muted small ns-f">Results already entered (in the sheet or in this browser) are always copied.</p>
+    <p class="muted small ns-f">Results already in the connected sheet are always copied.</p>
     <div class="ns-f ns-prev"><span class="muted">Columns:</span> Image path, File name, Category, Assigned to, URL, Note, then one column per language.
       <div class="muted" style="margin-top:4px">Image path example: <span class="mono">${esc(sheetPathFor(ex))}</span></div></div>`;
   $("nsModal").classList.remove("hidden");
@@ -2696,7 +2821,7 @@ ${rows.length && langs.length ? `<conditionalFormatting sqref="${firstLang}2:${l
 }
 
 async function createNewSheet() {
-  const scopeKey = (document.querySelector('input[name="nsScope"]:checked') || {}).value || "localized";
+  const scopeKey = (document.querySelector('input[name="nsScope"]:checked') || {}).value || "all";
   const langs = [...document.querySelectorAll(".nsLang:checked")].map(x => x.value);
   if (!langs.length) { toast("Choose at least one language column"); return; }
   let name = $("nsName").value.trim() || "Artlist.xlsx"; if (!/\.xlsx$/i.test(name)) name += ".xlsx";
@@ -2747,7 +2872,7 @@ document.addEventListener("keydown", e => {
     case "ArrowLeft": case "a": return act(() => stepImage(-1));
     case "ArrowDown": case "s": return act(() => stepLanguage(1));
     case "ArrowUp": case "w": return act(() => stepLanguage(-1));
-    case " ": return act(() => doResult("good"));
+    case " ": return act(() => spaceGood(e));
     case "r": return act(() => doResult("issue"));
     case "q": return act(() => doResult("sq"));
     case "x": return act(() => doResult("none"));
@@ -2764,8 +2889,19 @@ document.addEventListener("keydown", e => {
     case "m": return act(toggleFull);
     case "/": return act(() => $("search").focus());
   }
-  if (/^[1-9]$/.test(k) && r) { e.preventDefault(); if (r.res === "issue") toggleType(ISSUE_TYPES[+k - 1]); else { setResult(it, {res: "issue", type: ISSUE_TYPES[+k - 1]}, ISSUE_TYPES[+k - 1]); renderPanel(true); } }
+  if (/^[1-9]$/.test(k) && r && canWrite(it)) { e.preventDefault(); if (r.res === "issue") toggleType(ISSUE_TYPES[+k - 1]); else { setResult(it, {res: "issue", type: ISSUE_TYPES[+k - 1]}, ISSUE_TYPES[+k - 1]); renderPanel(true); } }
 });
+/* Space = Good and next. Guards against using it as a plain "next" key:
+   held-down repeats are ignored, and it only counts once the images have been on screen for a moment. */
+const LOOK_MS = 600;
+function spaceGood(e) {
+  if (e.repeat || !cur.it) return;
+  if (canWrite(cur.it) && resultOf(cur.it).res === "none" && cur.it.kind !== "missing" && (!cur.readyAt || Date.now() - cur.readyAt < LOOK_MS)) {
+    toast("Look at the image first. Space marks it Good; use → or D to skip.");
+    return;
+  }
+  doResult("good", true);
+}
 $("search").addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
 
 /* ---------------- start ---------------- */
