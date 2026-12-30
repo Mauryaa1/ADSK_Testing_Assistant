@@ -134,6 +134,7 @@ select{padding:4px 8px;border:1px solid var(--line);border-radius:6px;background
 .detect{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
 .detect h2{margin:0 0 6px;font-size:15.5px}
 .mapex{margin:0 0 8px;font-size:12.5px;overflow-wrap:anywhere}
+.addcols{margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .lang-cell{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
 .maprow{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line2);font-size:13px}
 .detect .actions{margin-top:14px;display:flex;gap:12px;align-items:center}
@@ -391,7 +392,8 @@ table.svt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1
 <!-- ============ SETUP ============ -->
 <main id="vSetup" class="setup">
   <h1>Compare ENU and localized images</h1>
-  <p class="lead">Choose the English images, the localized images and your test sheet. Everything is read on this computer; nothing is uploaded.</p>
+  <p class="lead">Choose the English images, the localized images and your test sheet. Everything is read on this computer; nothing is uploaded.<br>
+  <span class="small">When you choose a folder, Chrome asks <b>“Upload … files to this site?”</b>. That is Chrome’s standard wording for letting a page read a folder: click <b>Upload</b>. The files stay on your computer.</span></p>
   <div class="inputs">
     <section class="inp enu">
       <div class="inp-head"><span class="num">1</span><h2>ENU images</h2></div>
@@ -565,7 +567,7 @@ table.svt{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:1
    base · zip · scan · analyse · checks · sheet · results · setup ·
    dashboard · review · viewer · panel · new sheet · keys
    ===================================================================== */
-const BUILD = "v4.3 · 30 Dec 2026";
+const BUILD = "v4.4 · 30 Dec 2026";
 
 /* ---------------- constants ---------------- */
 const IMG_EXT = new Set(["png","jpg","jpeg","gif","bmp","webp","svg"]);
@@ -855,15 +857,19 @@ const REJECTED = new Set();                   // "LANG|locale path" pairings a t
    3. renamed files (copy suffixes, language suffixes, double extensions, small typing mistakes). */
 function pairLanguage(code, entries) {
   const enu = S.enu.entries;
-  let best = {ke: 0, kl: 0, n: -1};
+  // Skipping levels can always "match more" by ignoring real folders (only names left), so take the
+  // fewest skipped levels that reach at least 90% of the best match count.
+  const tries = [];
   for (let ke = 0; ke <= MAX_SKIP; ke++) {
     const keys = new Set(enu.filter(e => e.parts.length > ke).map(e => e.parts.slice(ke).join("/").toLowerCase()));
     for (let kl = 0; kl <= MAX_SKIP; kl++) {
       let n = 0;
       for (const e of entries) if (e.rest.length > kl && keys.has(e.rest.slice(kl).join("/").toLowerCase())) n++;
-      if (n > best.n || (n === best.n && ke + kl < best.ke + best.kl)) best = {ke, kl, n};
+      tries.push({ke, kl, n});
     }
   }
+  const maxN = Math.max(...tries.map(t => t.n));
+  const best = tries.filter(t => t.n >= Math.max(1, 0.9 * maxN)).sort((a, b) => (a.ke + a.kl) - (b.ke + b.kl) || b.n - a.n)[0] || {ke: 0, kl: 0, n: 0};
   const {ke, kl} = best, enuBy = new Map();
   for (const e of enu) if (e.parts.length > ke) enuBy.set(e.parts.slice(ke).join("/").toLowerCase(), e);
   const pairs = new Map(), used = new Set(), junk = [];
@@ -1353,21 +1359,31 @@ function matchRel(path) {
 }
 /* Work out the layout: header row, language columns, path column, tester column. */
 function buildModel(ctx) {
-  const folderLangs = new Set(S.loc ? [...S.loc.byLang.keys()] : []);
-  let best = null;
+  indexEnuNames();
+  const delivered = new Set(S.loc ? [...S.loc.byLang.keys()] : []);
+  const PATHISH = /image|file|name|path|art|screenshot|graphic/i;
+  let best = null, bestScore = 0, firstRow = null;
   for (const sh of ctx.sheets) {
     const g = readGrid(ctx, sh.path);
     for (const [r, cells] of g.rows) {
       if (r > 25) break;
-      const langCols = new Map();
+      if (!firstRow && cells.size) firstRow = [...cells.values()].slice(0, 8);
+      // "CHS", "zh-CN", "German" always count; a bare 2-letter header ("de", but also "ID" or "No")
+      // only when the row has other language columns too, or that language was delivered
+      const strong = new Map(), weak = new Map();
       for (const [c, txt] of cells) {
-        const h = folderLangs.has(txt.trim().toUpperCase()) ? txt.trim().toUpperCase() : langCode(txt.trim());   // "de", "zh-CN", "German" → DEU, CHS
-        if (h && !langCols.has(h)) langCols.set(h, c);
+        const t = txt.trim(); if (!t) continue;
+        const code = delivered.has(t.toUpperCase()) ? t.toUpperCase() : langCode(t); if (!code) continue;
+        const isWeak = /^[a-z]{2}$/i.test(t) && !delivered.has(code);
+        if (isWeak && /^(id|no|nr|sn|it)$/i.test(t) && !/^[a-z]{2}$/.test(t)) continue;   // "ID", "No", "IT": ordinary column titles
+        const m = isWeak ? weak : strong; if (!m.has(code) && !strong.has(code)) m.set(code, c);
       }
-      if (langCols.size && (!best || langCols.size > best.langCols.size)) best = {sheet: sh, grid: g, header: r, langCols};
+      const langCols = new Map(strong); if (weak.size >= 3) for (const [k, v] of weak) if (!langCols.has(k)) langCols.set(k, v);
+      const score = langCols.size * 10 + ([...cells.values()].some(t => PATHISH.test(t)) ? 1 : 0);
+      if (score > bestScore) { bestScore = score; best = {sheet: sh, grid: g, header: r, langCols}; }
     }
   }
-  if (!best) return {error: "No header row with language columns (such as CSY, CHS or SWE) was found."};
+  if (!best) return {error: `The header row was not found. The sheet needs a column with image paths and one column per language (such as CHS or DEU).${firstRow ? " First row: " + firstRow.join(" | ") : ""}`};
   const {grid, header, langCols} = best, hdr = grid.rows.get(header), langSet = new Set(langCols.values());
   let assignCol = null;
   for (const [c, txt] of hdr) if (!langSet.has(c) && ASSIGN_RE.test(txt)) { assignCol = c; break; }
@@ -1382,7 +1398,7 @@ function buildModel(ctx) {
   }
   let pathCol = null, score = -1;
   for (const [c, e] of [...cand].sort((a, b) => a[0] - b[0])) { const v = e.m * 100000 + e.img; if (e.img && v > score) { score = v; pathCol = c; } }
-  if (pathCol == null) return {error: "No column with image file names was found under the header row."};
+  if (pathCol == null) return {error: "No column with image file names was found under the header row (" + [...hdr.values()].slice(0, 8).join(" | ") + ")."};
   const infoCols = [...hdr.keys()].filter(c => c !== pathCol && c !== assignCol && !langSet.has(c)).sort((a, b) => a - b);
   const catCol = infoCols.find(c => /^(category|image type|type|remarks?)$/i.test((hdr.get(c) || "").trim())) || null;
   const rows = [], byKey = new Map();
@@ -1396,7 +1412,8 @@ function buildModel(ctx) {
   // style to reuse when a language cell is empty (copied from the same column)
   const colStyle = new Map();
   for (const c of langCols.values()) for (const [r] of dataRows) { const s = grid.styles.get(r + ":" + c); if (s) { colStyle.set(c, s); break; } }
-  return {sheetName: best.sheet.name, sheetPath: best.sheet.path, header, hdr, langCols, assignCol, pathCol, catCol, infoCols, rows, byKey, colStyle};
+    const hdrStyle = grid.styles.get(header + ":" + Math.min(...hdr.keys())) || null;
+  return {sheetName: best.sheet.name, sheetPath: best.sheet.path, header, hdr, hdrStyle, langCols, assignCol, pathCol, catCol, infoCols, rows, byKey, colStyle};
 }
 /* Write one cell as an inline string, keeping its style. */
 function writeCell(doc, r, c, text, style) {
@@ -1520,6 +1537,25 @@ async function connectSheet(handle) {
     if (e && e.name === "AbortError") return;
     toast("Could not open the sheet: " + (e.message || e));
   }
+}
+
+/* Add header cells for languages the sheet does not have yet (one click from the setup card or the panel). */
+async function addLangColumns(codes) {
+  if (!SH.handle || !codes.length) return;
+  try {
+    if (SH.pending.size) await saveNow();
+    const file = await SH.handle.getFile(), ctx = openCtx(new Uint8Array(await file.arrayBuffer())), M = buildModel(ctx);
+    if (M.error) { toast(M.error); return; }
+    const doc = sheetDoc(ctx, M.sheetPath); let col = Math.max(0, ...M.hdr.keys()); const added = [];
+    for (const c of codes) if (!M.langCols.has(c)) { col++; writeCell(doc, M.header, col, c, M.hdrStyle); added.push(c); }
+    if (!added.length) return;
+    ctx.files[M.sheetPath] = fflate.strToU8(new XMLSerializer().serializeToString(doc));
+    const w = await SH.handle.createWritable();
+    try { await w.write(fflate.zipSync(ctx.files, {level: 6})); await w.close(); } catch (e) { try { await w.abort(); } catch (_) {} throw e; }
+    await reloadFromDisk(true);
+    sheetChanged(true);
+    toast(`Added ${added.join(", ")} to the sheet`);
+  } catch (e) { toast("Could not change the sheet: " + (e.message || e) + ". Close it in Excel and try again."); }
 }
 
 /* =====================================================================
@@ -1712,9 +1748,9 @@ $("inLocDir").addEventListener("change", e => onPick("loc", e.target.files));
 $("inLocZip").addEventListener("change", e => onPick("loc", e.target.files));
 
 function updateDetect() {
+  if (SH.ctx) SH.model = buildModel(SH.ctx);          // the sheet is matched against the folders, so re-read it whenever they change
   renderSheetChosen();
   if (!S.enu || !S.loc || !S.enu.entries.length) { $("detectBox").classList.add("hidden"); return; }
-  if (SH.ctx) SH.model = buildModel(SH.ctx);
   buildAll(); lastShape = sheetShape(); renderSheetChosen();
   const rows = S.langs.map(L => {
     const exp = L.items.filter(testable).length, miss = L.items.filter(i => i.kind === "missing").length, extra = L.items.filter(i => i.kind === "extra").length;
@@ -1772,9 +1808,13 @@ function renderSheetChosen() {
   const M = SH.model;
   if (!M || M.error) { el.innerHTML = `<strong>${esc(SH.name)}</strong> <span class="badge sev-err">${esc(M ? M.error : "Not read")}</span>`; return; }
   const orphan = S.enu ? M.rows.filter(r => !r.rel).length : 0;
+  const noCol = S.loc ? [...S.loc.byLang.keys()].filter(c => !M.langCols.has(c)).sort() : [];
   el.innerHTML = `<strong>${esc(SH.name)}</strong> <span class="badge sev-ok">Connected</span>
     <div class="muted small">${fmtNum(M.rows.length)} images · languages ${esc([...M.langCols.keys()].join(", "))}${M.assignCol ? ` · tester column “${esc(M.hdr.get(M.assignCol))}”` : ""}${M.catCol ? ` · category column “${esc(M.hdr.get(M.catCol))}”` : ""}</div>
-    ${orphan ? `<div class="warnline small">${orphan} row${orphan === 1 ? " is" : "s are"} not found in the ENU folder.</div>` : ""}`;
+    ${orphan ? `<div class="warnline small">${orphan} row${orphan === 1 ? " is" : "s are"} not found in the ENU folder.</div>` : ""}
+    ${!M.langCols.size ? `<div class="warnline small">The sheet has no language columns yet.</div>` : ""}
+    ${noCol.length ? `<div class="small addcols">Delivered but not in the sheet: <b>${esc(noCol.join(", "))}</b> <button class="btn sm" type="button" id="btnAddCols">Add ${noCol.length === 1 ? "column" : "columns"}</button></div>` : ""}`;
+  const add = $("btnAddCols"); if (add) add.onclick = () => addLangColumns(noCol);
 }
 function updateSaveState() {
   const el = $("saveState");
@@ -2501,7 +2541,7 @@ function noWriteHtml(it) {
   if (why === "nosheet") return `<div class="needsheet"><b>Connect a test sheet to record results.</b><span>Results are written straight into the sheet, so nothing you test is lost. You can still look at every image and its automatic findings.</span>
     <div class="row-btns"><button class="btn sm primary" type="button" data-act="connect">Connect sheet</button><button class="btn sm" type="button" data-act="newsheet">Create new sheet</button></div></div>`;
   if (why === "badsheet") return `<b>The connected sheet could not be read.</b> ${esc(SH.model ? SH.model.error : "")}`;
-  if (why === "nocol") return `<div class="needsheet"><b>The sheet has no ${esc(it.lang)} column.</b><span>Add the column to the sheet, or create a new sheet that includes ${esc(it.lang)}.</span><div class="row-btns"><button class="btn sm" type="button" data-act="newsheet">Create new sheet</button></div></div>`;
+  if (why === "nocol") return `<div class="needsheet"><b>The sheet has no ${esc(it.lang)} column.</b><span>Add it to the sheet with one click; nothing else in the sheet changes.</span><div class="row-btns"><button class="btn sm primary" type="button" data-act="addcol">Add ${esc(it.lang)} column</button></div></div>`;
   return `<div class="needsheet"><b>This image is not in the sheet.</b><span>To test it, create a new sheet with all ENU images; results already in the current sheet are copied.</span><div class="row-btns"><button class="btn sm" type="button" data-act="newsheet">Create new sheet</button></div></div>`;
 }
 function renderPanelLight() {
@@ -2623,6 +2663,7 @@ $("tpanel").addEventListener("click", e => {
   else if (a === "fix") { toggleFix(it); renderFix(); }
   else if (a === "connect") { connectSheet(); }
   else if (a === "newsheet") { openNewSheet(); }
+  else if (a === "addcol") { addLangColumns([it.lang]); }
   else if (a === "reject") { rejectPair(it); }
   else if (a === "copyopen") {
     if (S.copyOpen && S.copyOpen.key === it.key) S.copyOpen = null;
@@ -2699,7 +2740,7 @@ function openNewSheet() {
   const scopes = newSheetScopes(), old = sheetOk();
   const langs = [...new Set([...(old ? [...SH.model.langCols.keys()] : []), ...S.langs.map(L => L.code.toUpperCase()).sort()])];
   const folderLangs = new Set(S.langs.map(L => L.code.toUpperCase()));
-  const first = (sheetPathFor((S.enu.entries[0] || {rel: "Art/x"}).rel).split("\\")[0] || "Art");
+  const pre = sheetPathFor("x/y.png").split("\\"); const first = (pre.length > 2 ? pre[0] : (S.loc && S.loc.root.split(",")[0]) || "Art").replace(/[^\w .-]+/g, "").trim() || "Art";
   const today = new Date(), d = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
   const ex = scopes[0].rels.values().next().value || (S.enu.entries[0] || {}).rel || "folder/image.png";
   $("nsBody").innerHTML = `
